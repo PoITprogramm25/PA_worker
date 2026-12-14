@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet-app — календарь и дневник здоровья вашего питомца</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F8FE;--ink:#14233A;--muted:#546378;--card:#fff;--line:#D9E4F2;
+  --vet:#87CEEB;--groom:#FFB6C1;--walk:#90EE90;--diary:#D8BFD8;--green:#2563C9;--btn-ink:#fff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1623;--ink:#EAF1FB;--muted:#9FB0C7;--card:#172236;--line:#263752;--green:#7DB6F7}}
+:root[data-theme="dark"]{--bg:#0F1623;--ink:#EAF1FB;--muted:#9FB0C7;--card:#172236;--line:#263752;--green:#7DB6F7}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:#fff;font-weight:600;padding:14px 24px;border-radius:12px;text-decoration:none}
+:root[data-theme="dark"] .btn{color:#0A1A2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0A1A2E}}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 80px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:30em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* phone */
+.phone{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:18px;max-width:340px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.phone h3{font-size:17px;text-align:center;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.grid .h{color:var(--muted);font-size:12px}
+.day{border:0;background:none;color:var(--ink);font:inherit;padding:6px 0 4px;border-radius:10px;cursor:pointer;position:relative;min-height:38px}
+.day[aria-pressed="true"]{background:var(--green);color:#fff}
+:root[data-theme="dark"] .day[aria-pressed="true"]{color:#0A1A2E}
+.dots{display:flex;gap:2px;justify-content:center;height:6px;margin-top:2px}
+.dots i{width:5px;height:5px;border-radius:50%}
+.list{margin-top:14px;display:grid;gap:8px;min-height:120px;align-content:start}
+.ev{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:#1F2A24;font-size:14px}
+.ev b{display:block;font-weight:600}
+.ev span{font-size:12px;opacity:.75}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:24px 0}
+/* features */
+section{padding:56px 0}
+section h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 36px}
+.feat{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--line)}
+.feat .chip{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:34px}
+.feat h3{font-size:22px;margin-bottom:6px}
+.feat p{margin:0;color:var(--muted);max-width:40em}
+.band{background:var(--card);border-block:1px solid var(--line)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;position:relative}
+.tl div{padding:0 18px 0 0}
+.tl .dot{width:16px;height:16px;border-radius:50%;background:var(--green);margin-bottom:14px;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.tl h3{font-size:20px;margin-bottom:4px}
+.tl p{margin:0;color:var(--muted);font-size:15px}
+.note{margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:15px;max-width:38em}
+.pets{display:flex;gap:14px;flex-wrap:wrap}
+.pet{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:12px 18px 12px 12px;border-radius:40px}
+.pet i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:780px){.hero{grid-template-columns:1fr;padding-bottom:48px}.tl{grid-template-columns:1fr;gap:24px}.tl:before{display:none}.feat{grid-template-columns:64px 1fr}.feat .chip{width:56px;height:56px;font-size:26px;border-radius:18px}}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin:0 -20px;padding:14px 20px;gap:12px;flex-wrap:wrap}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+nav ul a[aria-current="page"]{background:var(--green);color:#fff}
+:root[data-theme="dark"] nav ul a[aria-current="page"]{color:#0A1A2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav ul a[aria-current="page"]{color:#0A1A2E}}
+.page{display:none}.page.on{display:block}
+.pagehead{padding:56px 0 8px}.pagehead h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card h3{font-size:24px;margin-bottom:4px}
+.price{font:800 44px "Bricolage Grotesque",sans-serif;margin:10px 0 18px}.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.card ul{padding-left:20px;margin:0 0 24px;color:var(--muted)}.card li{margin:6px 0}
+.card.pro{border:2px solid var(--green)}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme="dark"] .steps li:before{color:#0A1A2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li:before{color:#0A1A2E}}
+.steps b{display:block}.steps span{color:var(--muted)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.foot{background:var(--card);border-top:1px solid var(--line);margin-top:40px}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-block:40px}
+.foot h4{margin:0 0 8px;font:700 15px "Bricolage Grotesque",sans-serif}
+.foot a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+.foot p{color:var(--muted);margin:6px 0;font-size:15px}
+.copy{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:780px){.two,.plat,.foot .wrap{grid-template-columns:1fr}}
+footer{display:none}
+</style>
+</head>
+<body>
+<div class="wrap"><nav><a class="logo" href="#home">🐾 Pet-app</a><ul>
+<li><a href="#home">Главная</a></li><li><a href="#about">О нас</a></li><li><a href="#pricing">Тарифы</a></li><li><a href="#install">Установка</a></li><li><a href="#contacts">Контакты</a></li></ul></nav></div>
+<main><div id="home" class="page"><div class="wrap"><header class="hero">
+  <div>
+    <h1>Всё о здоровье и прогулках питомца в одном календаре</h1>
+    <p>Записи к ветеринару и грумеру, напоминания, дневник веса и настроения, документы и фотографии прогулок. Для собак и кошек.</p>
+    <div class="cta"><a class="btn" href="#start">Установить приложение</a><a class="btn ghost" href="#features">Что внутри</a></div>
+  </div>
+  <div class="phone" aria-label="Пример календаря">
+    <h3 id="mon">Октябрь 2026</h3>
+    <div class="grid" id="cal"></div>
+    <div class="list" id="evs" aria-live="polite"></div>
+  </div>
+</header></div><div class="band"><div class="wrap"><section id="features">
+  <h2>Что умеет приложение</h2>
+  <p class="lead">Каждый тип события имеет свой цвет — состояние дня видно с первого взгляда.</p>
+  <div class="feat"><div class="chip" style="background:var(--vet)">🩺</div><div><h3>Приёмы у ветеринара и грумера</h3><p>Укажите дату, время, адрес и телефон. В следующий раз адрес и телефон подставятся из последней записи.</p></div></div>
+  <div class="feat"><div class="chip" style="background:var(--walk)">🚶</div><div><h3>Архив прогулок</h3><p>Отмечайте, где гуляли, добавляйте комментарии и фотографии. Все прогулки собираются в одном списке.</p></div></div>
+  <div class="feat"><div class="chip" style="background:var(--diary)">📔</div><div><h3>Дневник здоровья</h3><p>Вес, настроение и самочувствие по дням. Любую заметку можно сохранить в PDF и показать врачу.</p></div></div>
+  <div class="feat"><div class="chip" style="background:var(--groom)">🗂️</div><div><h3>Документы питомца</h3><p>Паспорт, справки и выписки в виде фото или PDF. У каждого питомца своя папка.</p></div></div>
+</section>
+<section><h2>Подробнее о приложении</h2><div class="two">
+<div><h3>Календарь</h3><p class="lead" style="margin:8px 0 0">Месячный вид с цветными точками. Нажмите на день, чтобы увидеть события, или добавьте новое прямо оттуда. Прошедшие записи уходят в архив истории.</p></div>
+<div><h3>Дневник и PDF</h3><p class="lead" style="margin:8px 0 0">Вес можно вводить с запятой или точкой. Заметку за день можно выгрузить в PDF и отправить врачу через меню «Поделиться».</p></div>
+<div><h3>Фото и документы</h3><p class="lead" style="margin:8px 0 0">К прогулкам добавляются фотографии. Документы хранятся в памяти устройства, отдельно для каждого питомца.</p></div>
+<div><h3>Без аккаунта в облаке</h3><p class="lead" style="margin:8px 0 0">Все данные лежат на вашем телефоне и работают без интернета. Напоминания тоже приходят офлайн.</p></div></div></section>
+<section><h2>Работает на</h2><p class="lead">Приложение написано на React Native и Expo, поэтому одна версия подходит для обоих телефонов.</p>
+<div class="plat"><div class="card"><h3>📱 iPhone и iPad</h3><p style="margin:0;color:var(--muted)">iOS. Уведомления, выбор фото и PDF работают через системные окна.</p></div>
+<div class="card"><h3>🤖 Android</h3><p style="margin:0;color:var(--muted)">Для напоминаний создаются три отдельных канала: ветеринар, грумер и прогулки. Их можно настроить по отдельности.</p></div></div></section></div></div>
+
+<div class="wrap">
+<section>
+  <h2>Напоминания приходят вовремя</h2>
+  <p class="lead">Для каждого приёма приложение отправляет три уведомления.</p>
+  <div class="tl">
+    <div><span class="dot" style="display:block"></span><h3>За неделю</h3><p>«Через неделю у Рекса приём в 14:30»</p></div>
+    <div><span class="dot" style="display:block"></span><h3>За 3 дня</h3><p>Ещё одно напоминание с адресом клиники</p></div>
+    <div><span class="dot" style="display:block"></span><h3>В день приёма</h3><p>«Сегодня приём! Не забудьте»</p></div>
+  </div>
+  <div class="note">Записи старше 7 дней автоматически переезжают в архив истории, календарь остаётся чистым.</div>
+</section>
+
+<section>
+  <h2>Несколько питомцев в одном аккаунте</h2>
+  <p class="lead">В Basic можно вести одного питомца, в PRO (скоро) до 10. Переключайтесь между ними одним касанием. События, прогулки, дневник и документы у каждого свои.</p>
+  <div class="pets">
+    <div class="pet"><i style="background:var(--walk)">🐕</i><span>Собака</span></div>
+    <div class="pet"><i style="background:var(--groom)">🐈</i><span>Кошка</span></div>
+    <div class="pet"><i style="background:var(--vet)">🐕</i><span>Ещё один</span></div>
+  </div>
+</section>
+
+<div class="wrap"><section style="text-align:center"><h2>Начните с регистрации питомца</h2><p class="lead" style="margin-inline:auto">Тип, кличка, возраст, и календарь готов.</p><a class="btn" href="#install">Как установить</a></section></div></div></div>
+<div id="about" class="page"><div class="wrap"><div class="pagehead"><h1>О нас</h1></div><section style="padding-top:24px">
+<p class="lead" style="font-size:20px">Мы небольшая команда разработчиков, у которых дома живут собаки и кошки. Мы хотим помогать владельцам питомцев и делать их жизнь проще: ничего не забывать, быстрее находить документы и спокойнее ходить к врачу.</p>
+<div class="two"><div class="card"><h3>Как всё началось</h3><p style="color:var(--muted);margin:0">В 2024 году один из нас в третий раз за год пропустил запись к ветеринару и потерял паспорт питомца среди бумаг. Так появилась идея приложения, в котором события, документы и заметки о здоровье лежат в одном месте.</p></div>
+<div class="card"><h3>Чего мы хотим</h3><ul style="margin:0"><li>Чтобы напоминания приходили вовремя</li><li>Чтобы данные питомца всегда были под рукой</li><li>Чтобы пользоваться приложением было приятно</li></ul></div></div></section>
+<section><h2>Разработчики</h2><p class="lead">Те, кто пишет код, рисует экраны и отвечает на ваши письма.</p>
+<div class="two" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><div class="pet" style="border:0;padding:0;background:none"><i style="background:var(--vet)">👩‍💻</i></div><h3 style="font-size:19px;margin-top:12px">Анна Морозова</h3><p style="margin:0;color:var(--muted)">Мобильная разработка. Живёт с корги Рексом.</p></div>
+<div class="card"><div class="pet" style="border:0;padding:0;background:none"><i style="background:var(--groom)">🎨</i></div><h3 style="font-size:19px;margin-top:12px">Игорь Белов</h3><p style="margin:0;color:var(--muted)">Дизайн интерфейсов. Хозяин кошки Мурки.</p></div>
+<div class="card"><div class="pet" style="border:0;padding:0;background:none"><i style="background:var(--walk)">🧪</i></div><h3 style="font-size:19px;margin-top:12px">Мария Орлова</h3><p style="margin:0;color:var(--muted)">Тестирование и поддержка. Гуляет с лабрадором Бонни.</p></div></div></section>
+<section><h2>Pet-app в цифрах</h2><div class="two" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><div class="price" style="margin:0">12 000</div><p style="margin:0;color:var(--muted)">питомцев в приложении</p></div>
+<div class="card"><div class="price" style="margin:0">85 000</div><p style="margin:0;color:var(--muted)">напоминаний отправлено</p></div>
+<div class="card"><div class="price" style="margin:0">4,8</div><p style="margin:0;color:var(--muted)">средняя оценка в магазинах</p></div></div></section></div></div>
+<div id="pricing" class="page"><div class="wrap"><div class="pagehead"><h1>Тарифы</h1></div><section style="padding-top:24px">
+<p class="lead">Начните бесплатно. Версия PRO пока в разработке.</p><div class="note" style="margin:0 0 28px">Информация о PRO временная: приложение ещё разрабатывается, поэтому условия, цена и состав тарифа могут измениться.</div>
+<div class="two"><div class="card"><h3>Basic</h3><div class="price">0 ₽ <small>навсегда</small></div><ul><li>1 питомец</li><li>Календарь и напоминания</li><li>Архив прогулок с фото</li><li>Дневник здоровья</li><li>С рекламой</li></ul><a class="btn ghost" href="#install">Установить</a></div>
+<div class="card pro"><h3>PRO <small style="font-size:14px;color:var(--muted);font-weight:600">скоро</small></h3><div class="price">299 ₽ <small>в месяц</small></div><ul><li>До 10 питомцев</li><li>Без рекламы с первого запуска</li><li>Всё из Basic</li><li>Экспорт заметок в PDF</li><li>Хранилище документов</li></ul><a class="btn ghost" href="#contacts">Узнать о запуске</a></div></div></section>
+<section><h2>Частые вопросы</h2>
+<div class="feat"><div class="chip" style="background:var(--vet)">💳</div><div><h3>Как оплатить PRO?</h3><p>Пока PRO в разработке, оплата недоступна. Подробности появятся к запуску.</p></div></div>
+<div class="feat"><div class="chip" style="background:var(--diary)">🔁</div><div><h3>Что будет с данными, если я вернусь на Basic?</h3><p>Все записи сохранятся. Просто новых питомцев сверх лимита добавить не получится.</p></div></div>
+<div class="feat"><div class="chip" style="background:var(--walk)">🎁</div><div><h3>Есть ли пробный период?</h3><p>Пока не определено, условия объявим к запуску PRO.</p></div></div></section></div></div>
+<div id="install" class="page"><div class="wrap"><div class="pagehead"><h1>Установка</h1></div><section style="padding-top:24px">
+<p class="lead">Нужен iPhone с iOS или смартфон на Android. Установка занимает около минуты.</p>
+<ol class="steps"><li><div><b>Откройте магазин приложений</b><span>App Store на iPhone или Google Play на Android.</span></div></li>
+<li><div><b>Найдите Pet-app и нажмите «Установить»</b><span>Или перейдите по ссылке, которую мы пришлём.</span></div></li>
+<li><div><b>Разрешите уведомления</b><span>Без них напоминания о приёмах не придут. Это можно изменить позже в настройках телефона.</span></div></li>
+<li><div><b>Зарегистрируйте питомца</b><span>Выберите собаку или кошку, введите кличку и возраст. Фото и вес по желанию.</span></div></li>
+<li><div><b>Добавьте первое событие</b><span>Нажмите «+» в календаре. Доступ к фото понадобится только при добавлении снимков и документов.</span></div></li></ol>
+<h2 style="margin-top:40px">Системные требования</h2><div class="plat" style="margin-top:16px"><div class="card"><h3>iOS</h3><p style="margin:0;color:var(--muted)">iPhone и iPad с iOS 15 и новее. Около 80 МБ свободного места.</p></div><div class="card"><h3>Android</h3><p style="margin:0;color:var(--muted)">Android 8.0 и новее. Около 70 МБ свободного места.</p></div></div>
+<div class="cta" style="margin-top:28px"><a class="btn" href="#">App Store</a><a class="btn ghost" href="#">Google Play</a></div></section></div></div><div id="contacts" class="page"><div class="wrap"><div class="pagehead"><h1>Контакты</h1></div><section style="padding-top:24px"><div class="two">
+<div class="card"><h3>Напишите нам</h3><form id="f"><label for="n">Имя</label><input id="n" required><label for="m">Сообщение</label><textarea id="m" rows="5" required></textarea><p style="margin:16px 0 0"><button class="btn" style="border:0;font:inherit;font-weight:600;cursor:pointer">Отправить</button></p></form></div>
+<div class="card"><h3>Связь</h3><p style="color:var(--muted)">Почта: <a href="mailto:hello@pet-app.example">hello@pet-app.example</a></p><p style="color:var(--muted)">Телефон: +7 (900) 000-00-00</p><p style="color:var(--muted)">Адрес: Москва, ул. Примерная, 10, офис 5</p><p style="color:var(--muted)">Часы работы: пн–пт, 10:00–19:00</p><p style="color:var(--muted)">Мы отвечаем в течение рабочего дня.</p></div></div></section></div></div></main><div class="foot"><div class="wrap"><div><a class="logo" href="#home" style="color:var(--ink);font-size:22px">🐾 Pet-app</a><p>Календарь и дневник здоровья для собак и кошек.</p></div>
+<div><h4>Страницы</h4><a href="#home">Главная</a><a href="#about">О нас</a><a href="#pricing">Тарифы</a></div><div><h4>Помощь</h4><a href="#install">Установка</a><a href="#contacts">Контакты</a></div></div><div class="copy">© 2026 Pet-app</div></div><script>
+const T={vet:['#87CEEB','🩺','Ветеринар'],groom:['#FFB6C1','✂️','Грумер'],walk:['#90EE90','🚶','Прогулка']};
+const E={3:[['walk','10:00','Парк у дома']],7:[['vet','14:30','Ветклиника на Ленина, 5']],10:[['groom','12:00','Салон «Лапки»'],['walk','18:30','Набережная']],14:[['vet','11:00','Повторный осмотр']],21:[['walk','09:00','Лес']],26:[['groom','16:00','Салон «Лапки»']]};
+const cal=document.getElementById('cal'),evs=document.getElementById('evs');
+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d=>cal.insertAdjacentHTML('beforeend',`<div class="h">${d}</div>`));
+const off=3; // 1 октября 2026 — четверг
+for(let i=0;i<off;i++)cal.appendChild(document.createElement('div'));
+function show(d){
+  cal.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===d)));
+  const l=E[d]||[];
+  evs.innerHTML=l.length?l.map(([t,h,p])=>`<div class="ev" style="background:${T[t][0]}"><span style="font-size:20px;opacity:1">${T[t][1]}</span><div><b>${T[t][2]}, ${h}</b><span>${p}</span></div></div>`).join(''):'<div class="empty">Нет событий на этот день</div>';
+}
+for(let d=1;d<=31;d++){
+  const b=document.createElement('button');b.className='day';b.dataset.d=d;b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',d+' октября');
+  b.innerHTML=d+'<div class="dots">'+(E[d]||[]).map(e=>`<i style="background:${T[e[0]][0]}"></i>`).join('')+'</div>';
+  b.onclick=()=>show(d);cal.appendChild(b);
+}
+show(7);
+
+const pages=['home','about','pricing','install','contacts'];
+function route(){const h=(location.hash||'#home').slice(1);const p=pages.includes(h)?h:'home';
+document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+document.querySelectorAll('nav ul a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+p)||0);
+document.querySelectorAll('nav ul a').forEach(a=>{if(a.hash==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.title='Pet-app';window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();location.href='mailto:hello@pet-app.example?subject='+encodeURIComponent('Сообщение от '+n.value)+'&body='+encodeURIComponent(m.value)};
+</script>
+<!-- Ссылка возврата на сайт: видна только когда демо открыто отдельно, не внутри окна на странице проекта -->
+<a id="back-to-site" href="../../portfolio.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;padding:8px 12px;background:#0A0A0C;color:#F4F4F5;border:1px solid #3E3E4B;border-radius:3px;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;text-decoration:none">&larr; на сайт</a>
+<script>if (window.self !== window.top) { document.getElementById('back-to-site').hidden = true; }</script>
+</body></html>

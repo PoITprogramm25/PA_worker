@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelLOC: Найди. Сфотографируй. Захвати территорию.</title>
+<style>
+:root{--bg:#f5f8f5;--card:#fff;--line:#dfe6df;--green:#22c55e;--white:#0a0a0a;--muted:#525252;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header,footer{--card:#141414;--line:#262626;--white:#fff;--muted:#a3a3a3;color:#fff}
+main{--green:#15803d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(10,10,10,.96);border-bottom:2px solid #22c55e;backdrop-filter:blur(8px)}
+.bar{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.logo b{color:#22c55e}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nb{background:none;border:1px solid transparent;color:#fff;font:600 13px inherit;font-family:inherit;letter-spacing:1px;padding:9px 14px;border-radius:8px;cursor:pointer}
+.nb:hover,.nb.on{border-color:#22c55e;color:#22c55e}
+.dd{position:relative}
+.menu{display:none;position:absolute;right:0;top:44px;width:300px;max-width:90vw;background:#141414;border:1px solid #22c55e;border-radius:12px;padding:8px;box-shadow:0 12px 40px #000}
+.menu.open{display:block}
+.city{width:100%;text-align:left;background:none;border:0;color:#fff;font:600 15px inherit;font-family:inherit;padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between}
+.city:hover{background:#1f1f1f;color:#22c55e}
+.city span{color:#22c55e}
+.places{display:none;padding:0 12px 8px 22px}
+.places.open{display:block}
+.places li{list-style:none;color:#a3a3a3;font-size:14px;padding:6px 0;border-bottom:1px dashed #262626;cursor:pointer}
+.places li:hover{color:#22c55e}
+.places li:before{content:"📍 ";font-size:12px}
+main{max-width:1100px;margin:auto;padding:0 20px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 50px}
+.kick{display:inline-block;color:var(--green);font-weight:700;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin-bottom:18px}
+h1 em,h2 em{color:var(--green);font-style:normal}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px;line-height:1.2}
+p.lead{color:var(--muted);font-size:18px;margin-bottom:24px}
+.btn{display:inline-block;background:#22c55e;color:#000;font-weight:700;border:0;border-radius:10px;padding:14px 26px;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#4ade80}
+.btn.o{background:none;color:var(--green);border:2px solid var(--green);margin-left:8px}
+.btn.o:hover{background:var(--green);color:#fff}
+.map{background:#0a0a0a;border:2px solid #22c55e;border-radius:24px;padding:16px;max-width:380px;margin:auto;box-shadow:0 14px 50px rgba(21,128,61,.25);color:#fff}
+.map svg{width:100%;display:block}
+.map .st{display:flex;justify-content:space-between;font-size:13px;color:#a3a3a3;padding-top:10px}
+.map .st b{color:#22c55e}
+section.blk{padding:50px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.2s}
+.step:hover{border-color:var(--green);transform:translateY(-3px)}
+.step .e{font-size:28px}
+.step h3{font-size:16px;margin:6px 0 4px}
+.step p{color:var(--muted);font-size:14px}
+.band{background:#0a0a0a;color:#fff;border-radius:20px;padding:40px;text-align:center;border:2px solid #22c55e}
+.band h2 em{color:#22c55e}
+.band p{color:#a3a3a3;max-width:680px;margin:0 auto 22px}
+.cta{background:linear-gradient(135deg,#ecfdf3,#fff);border:1px solid var(--green);border-radius:20px;padding:40px;text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:0 auto 22px}
+.add{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.add .ic{font-size:40px;color:var(--green)}
+.add p{color:var(--muted)}
+.cb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:560px;margin:auto;text-align:center}
+.cb input{width:100%;background:#fff;border:1px solid var(--line);color:var(--white);border-radius:10px;padding:13px;margin:8px 0;font:inherit}
+.cb input:focus{outline:none;border-color:var(--green)}
+.ok{color:var(--green);margin-top:12px;min-height:24px}
+.page,.pl{padding:56px 0;max-width:860px}
+.page p{color:var(--muted);margin-bottom:14px}
+.page ul{color:var(--muted);margin:0 0 14px 20px}
+.pl .ph{border:2px solid var(--line);border-radius:20px;overflow:hidden;margin:18px 0}
+.pl .ph svg{width:100%;display:block}
+.back{background:none;border:0;color:var(--green);font:600 14px inherit;font-family:inherit;cursor:pointer;padding:0;margin-bottom:10px}
+.tag{color:var(--green);font-size:13px;letter-spacing:1px;font-weight:700}
+.dbox{background:var(--card);border:1px solid var(--green);border-radius:16px;padding:22px;text-align:center}
+.dbox b{display:block;font-size:42px;color:var(--green);line-height:1.1}
+.dbox span{color:var(--muted);font-size:14px}
+.dbox .btn{margin-top:14px;padding:10px 20px;font-size:14px}
+footer{border-top:2px solid #22c55e;margin-top:40px;background:#050505}
+.fin{max-width:1100px;margin:auto;padding:30px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:#a3a3a3;font-size:14px}
+.fin a:hover{color:#22c55e}
+.g2{grid-template-columns:repeat(2,1fr)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:14px}
+.post .av{width:42px;height:42px;border-radius:50%;background:#0a0a0a;color:#22c55e;display:grid;place-items:center;font-weight:800;flex:none}
+.post small{color:var(--muted)}.post p{margin:4px 0 0!important}
+.lb{display:flex;align-items:center;gap:12px;margin:10px 0}.lb span{width:120px;font-weight:600}.lb div{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}.lb i{display:block;height:100%;background:#22c55e}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0!important}
+.page .ck{list-style:none;margin:0}.ck li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;color:var(--white)}.ck li:before{content:"☐  ";color:var(--green)}
+.sub{margin-top:40px}
+@media(max-width:520px){.g2{grid-template-columns:1fr}.lb span{width:90px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px}.grid,.g3{grid-template-columns:1fr 1fr}.add{flex-direction:column;text-align:center}}
+@media(max-width:520px){.grid,.g3{grid-template-columns:1fr}.btn.o{margin:10px 0 0}}
+
+/* ---- hacker / dynamic layer ---- */
+:root{--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+body{background-image:linear-gradient(rgba(21,128,61,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,128,61,.07) 1px,transparent 1px);background-size:32px 32px}
+.nb,.kick,.tag,.btn,.map .st,.back,.dbox span,.fin{font-family:var(--mono)}
+.nb{font-size:12px}.nb:hover::before,.nb.on::before{content:"["}.nb:hover::after,.nb.on::after{content:"]"}
+.kick{letter-spacing:1.5px}.kick::before{content:"> "}
+h1,h2{letter-spacing:-.5px}
+.logo:hover b{animation:jit .3s steps(2) 2}
+@keyframes jit{50%{transform:translate(2px,-1px);text-shadow:-2px 0 #fff}}
+h1 em{position:relative;display:inline-block}
+h1 em::before{content:attr(data-t);position:absolute;left:0;right:0;top:0;color:#0a0a0a;clip-path:inset(0 0 100% 0);animation:gl 4.5s infinite steps(1)}
+h1 em::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes gl{0%,91%,100%{clip-path:inset(0 0 100% 0);transform:none}92%{clip-path:inset(15% 0 55% 0);transform:translate(-5px,0)}94%{clip-path:inset(60% 0 10% 0);transform:translate(5px,0)}96%{clip-path:inset(35% 0 40% 0);transform:translate(-2px,0)}}
+@keyframes blink{50%{opacity:0}}
+.btn{border:2px solid #0a0a0a;border-radius:4px;box-shadow:4px 4px 0 #0a0a0a;transition:transform .12s,box-shadow .12s,background .12s;letter-spacing:.5px}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #0a0a0a}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.o{background:transparent;color:#0a0a0a;border-color:#0a0a0a}.btn.o:hover{background:#0a0a0a;color:#22c55e}
+.step,.cb,.add,.dbox,.cta,.post,.faq details{border:2px solid #0a0a0a;border-radius:6px;box-shadow:5px 5px 0 #22c55e}
+.step{transition:transform .15s,box-shadow .15s}
+.grid .step.rv.in:nth-child(odd){transform:rotate(-.5deg)}.grid .step.rv.in:nth-child(even){transform:rotate(.4deg)}
+.grid .step.rv.in:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #0a0a0a}
+.step:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #0a0a0a;border-color:#0a0a0a}
+.view{counter-reset:sec}section.blk{position:relative;counter-increment:sec;border-top:2px dashed #15803d}
+section.blk::before{content:"// " counter(sec,decimal-leading-zero);position:absolute;right:0;top:12px;font:700 12px var(--mono);color:var(--muted);opacity:.7}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.map{position:relative}.map::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(34,197,94,.06) 0 1px,transparent 1px 3px)}
+#hex polygon{transition:fill .7s}#hex polygon:hover{fill:#fff}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+@keyframes pl{from{transform:scale(.6);opacity:.9}to{transform:scale(2);opacity:0}}
+.term{margin-top:26px;background:#0a0a0a;color:#22c55e;font:13px/1.7 var(--mono);padding:14px 16px;border-radius:8px;border:2px solid #0a0a0a;box-shadow:5px 5px 0 #22c55e;min-height:134px;max-width:470px}
+.term .cmd{color:#fff}.term div:last-child::after{content:"\2588";margin-left:3px;animation:blink 1s steps(1) infinite}
+.tick{background:#fff;color:#0a0a0a;font:700 12px var(--mono);overflow:hidden;white-space:nowrap;border-bottom:2px solid #0a0a0a}
+.trk{display:inline-block;padding:8px 0;animation:mq 45s linear infinite}.tick:hover .trk{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.band{position:relative;overflow:hidden}.band>*{position:relative}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo" onclick="show('home')">Travel<b>LOC</b></div>
+  <nav>
+    <button class="nb" data-v="about" onclick="show('about')">О НАС</button>
+    <button class="nb" data-v="howpage" onclick="show('howpage')">КАК ЭТО РАБОТАЕТ</button>
+    <button class="nb" data-v="factions" onclick="show('factions')">ФРАКЦИИ</button>
+    <button class="nb" data-v="rewards" onclick="show('rewards')">НАГРАДЫ</button>
+    <div class="dd"><button class="nb" onclick="toggleMenu(event)">ЛОКАЦИИ ▾</button><div class="menu" id="menu"></div></div>
+    <button class="nb" data-v="contacts" onclick="show('contacts')">КОНТАКТЫ</button>
+  </nav>
+</div></header>
+
+<main>
+<div class="view on" id="home">
+  <div class="hero">
+    <div>
+      <span class="kick">🌍 ГОРОД — ТВОЁ ИГРОВОЕ ПОЛЕ</span>
+      <h1>Найди. Сфотографируй.<br><em>Захвати территорию.</em></h1>
+      <p class="lead">Добро пожаловать в TravelLOC. Открывайте места рядом, делайте там фото, получайте достижения и вступайте во фракцию, чтобы захватить карту.</p>
+      <button class="btn" onclick="go('join')">Вступить в игру</button>
+      <button class="btn o" onclick="go('how')">Как это работает</button>
+    </div>
+    <div class="map">
+      <svg id="hex" viewBox="0 0 340 300" aria-label="Карта территорий"></svg>
+      <div class="st"><span>📍 <b>РЯДОМ</b> · в пределах 15 м</span><span>3 фракции</span></div>
+    </div>
+  </div>
+
+  <section class="blk">
+    <span class="kick">ЧТО ЭТО?</span>
+    <h2>Больше, чем карта. <em>Игра в реальном городе.</em></h2>
+    <p class="lead" style="margin:0;max-width:780px">TravelLOC превращает исследование города в игру. Находите интересные места рядом, фотографируйте их, получайте достижения и вместе с фракцией захватывайте территорию. Это больше, чем соцсеть или карта.</p>
+  </section>
+
+  <section class="blk" id="how">
+    <span class="kick">КАК ЭТО РАБОТАЕТ?</span>
+    <h2>Восемь шагов, чтобы <em>взять город</em></h2>
+    <div class="grid" id="steps"></div>
+  </section>
+
+  <section class="blk">
+    <span class="kick">ПОЧЕМУ ЭТО ЗАТЯГИВАЕТ?</span>
+    <h2>Ваш город <em>постоянно меняется</em></h2>
+    <div class="grid" id="why"></div>
+  </section>
+
+  <section class="blk">
+    <span class="kick">ТРИ РОЛИ</span>
+    <h2>Выберите свой <em>путь</em></h2>
+    <div class="grid g3" id="roles"></div>
+  </section>
+
+  <section class="blk">
+    <div class="band">
+      <span class="kick" style="color:#22c55e">СУТЬ ИГРЫ</span>
+      <h2>Фракции борются за территорию. <em>Самая активная фракция управляет городом.</em></h2>
+      <p>Фото, достижения, чаты и задания объединяют всё это. Суть — борьба за позиции.</p>
+    </div>
+  </section>
+
+  <section class="blk">
+    <span class="kick">УЗНАТЬ БОЛЬШЕ</span>
+    <h2>Погрузитесь <em>глубже</em></h2>
+    <div class="grid g3">
+      <div class="step" style="cursor:pointer" onclick="show('howpage')"><div class="e">🧭</div><h3>Как это работает</h3><p>От поиска места до его захвата, шаг за шагом, и немного ленты.</p></div>
+      <div class="step" style="cursor:pointer" onclick="show('factions')"><div class="e">🏴</div><h3>Фракции и территория</h3><p>Роли, захваты, союзы и чаты. Познакомьтесь с командами, бьющимися за город.</p></div>
+      <div class="step" style="cursor:pointer" onclick="show('rewards')"><div class="e">⭐</div><h3>Достижения и задания</h3><p>Что можно получить, на что потратить и какие вызовы ждут сегодня.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="join">
+    <div class="cta">
+      <h2>Готовы <em>занять своё место?</em></h2>
+      <p>Выберите город, найдите первую локацию и сделайте фото. Играйте один или вступайте во фракцию. Карта ждёт.</p>
+      <button class="btn" onclick="toggleMenu(event,true)">Выбрать город</button>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="add">
+      <div class="ic">＋</div>
+      <div><h2>Добавляйте свои <em>локации</em></h2>
+      <p>Знаете парк, кафе, памятник или стрит-арт, достойный места на карте? Добавьте сами. За каждое новое место вы получите достижение, а другие придут его сфотографировать.</p></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="cb">
+      <h2>Заказать <em>обратный звонок</em></h2>
+      <p style="color:var(--muted)">Оставьте контакты, и мы вам перезвоним.</p>
+      <input id="cn" placeholder="Ваше имя">
+      <input id="cp" placeholder="Номер телефона" type="tel">
+      <button class="btn" style="width:100%;margin-top:8px" onclick="sendCb()">Перезвоните мне</button>
+      <div class="ok" id="ok"></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="place"><div class="pl">
+  <button class="back" onclick="show('home')">← На главную</button>
+  <div class="tag" id="pCity"></div>
+  <h2 id="pName"></h2>
+  <div class="ph" id="pPhoto"></div>
+  <p class="lead" id="pDesc" style="font-size:17px"></p>
+  <div class="dbox"><span>Примерное расстояние от вас</span><b id="pDist">—</b><span id="pNote"></span><br><button class="btn" onclick="locate()">Определить моё местоположение</button></div>
+</div></div>
+
+<div class="view" id="howpage"><div class="page" style="max-width:1000px">
+  <span class="kick">КАК ЭТО РАБОТАЕТ</span>
+  <h2>От точки на карте до <em>вашей территории</em></h2>
+  <p>Четыре этапа, один цикл. Повторяйте каждый день и смотрите, как карта меняет цвет.</p>
+  <div class="grid g2">
+    <div class="step"><div class="e">📍</div><h3>1. Найдите место</h3><p>Откройте карту и увидите локации рядом: парки, кафе, памятники, стрит-арт. Нет любимого места? Добавьте своё. Приложение показывает только расстояние. Когда вы в 10–15 метрах, индикатор меняется на «рядом».</p></div>
+    <div class="step"><div class="e">📸</div><h3>2. Сделайте фото</h3><p>Снимите селфи или само место. Фото делаются только камерой приложения, без загрузки из галереи, чтобы всё было честно. После подтверждения фото попадает в ленту с именем, локацией и датой. Другие могут комментировать.</p></div>
+    <div class="step"><div class="e">⭐</div><h3>3. Получайте достижения</h3><p>Считается каждое действие: первое фото места, новая локация на карте, новая фракция, выигранный захват, выполненное задание. Тратьте достижения на рамки, маркеры, бусты и скрытые локации.</p></div>
+    <div class="step"><div class="e">⚔️</div><h3>4. Захватывайте территорию</h3><p>Фракция с наибольшим числом активных качественных фото места управляет им, и место окрашивается в цвет фракции. Соперники могут отбить его, превзойдя вас.</p></div>
+  </div>
+  <h2 class="sub">Прямо из <em>ленты</em></h2>
+  <p>Примеры постов: имя пользователя, локация, дата и комментарии.</p>
+  <div id="feed"></div>
+  <button class="btn" onclick="toggleMenu(event,true)">Смотреть локации</button>
+</div></div>
+
+<div class="view" id="factions"><div class="page" style="max-width:1000px">
+  <span class="kick">ФРАКЦИИ И ТЕРРИТОРИЯ</span>
+  <h2>Боритесь за город <em>вместе</em></h2>
+  <p>Фракция — это группа игроков с общим чатом, репутацией и территорией. Можно состоять только в одной фракции или играть в одиночку. Одиночки не могут захватывать территорию.</p>
+  <div class="grid g3" id="roles2"></div>
+  <h2 class="sub">Захват <em>территории</em></h2>
+  <p>Каждую локацию на карте может захватить фракция. Контроль получает та, что вносит больше всего активных и качественных фото места, и локация окрашивается в её цвет. Другие фракции могут вернуть её, превзойдя вашу активность, так что сегодня место ваше, а завтра чужое.</p>
+  <h2 class="sub">Лучшие фракции <em>недели</em></h2>
+  <p>Примерные данные, показывающие, как фракции ранжируются по активности.</p>
+  <div id="lead"></div>
+  <div class="grid g2 sub">
+    <div class="step"><div class="e">🤝</div><h3>Союзы</h3><p>Фракции могут объединяться для совместных захватов. Союз длится 7 дней, и состоять можно только в одном. В единстве сила, но предательство не забывается.</p></div>
+    <div class="step"><div class="e">💬</div><h3>Чаты</h3><p>Личные, фракционные и союзные чаты помогут обсудить, договориться и спланировать следующие шаги.</p></div>
+  </div>
+</div></div>
+
+<div class="view" id="rewards"><div class="page" style="max-width:1000px">
+  <span class="kick">ДОСТИЖЕНИЯ И ЗАДАНИЯ</span>
+  <h2>Каждый ход <em>окупается</em></h2>
+  <p>Достижения отражают прогресс и открывают реальные бонусы. Задания дают повод возвращаться каждый день.</p>
+  <h2 class="sub">Как <em>получить</em></h2>
+  <div class="grid" id="ach"></div>
+  <h2 class="sub">На что <em>потратить</em></h2>
+  <div class="grid" id="spend"></div>
+  <h2 class="sub">Ежедневные <em>задания</em></h2>
+  <p>Новые вызовы каждый день. Заходите ежедневно, чтобы получать награды.</p>
+  <ul class="ck"><li>Сфотографируйте 3 новые локации</li><li>Посетите место, где никто не был</li><li>Захватите локацию для своей фракции</li></ul>
+</div></div>
+
+<div class="view" id="about"><div class="page">
+  <h2>О <em>нас</em></h2>
+  <p>TravelLOC — приложение, которое превращает исследование города в игру. Находите места рядом, фотографируйте, получайте достижения и объединяйтесь во фракции, чтобы захватывать территорию на карте.</p>
+  <p><b style="color:var(--white)">Только настоящие фото.</b> Снимки делаются только камерой приложения, без загрузки из галереи, поэтому каждый кадр подлинный. Фото попадает в ленту с вашим именем, локацией и датой, а другие могут комментировать.</p>
+  <p><b style="color:var(--white)">Честная территория.</b> Местом управляет фракция с наибольшим числом активных качественных фото. Остальные могут вернуть его, превзойдя вас.</p>
+  <p><b style="color:var(--white)">Союзы.</b> Фракции могут объединяться для совместных захватов. Союз длится 7 дней, и состоять можно только в одном. В единстве сила, но предательство не забывается.</p>
+  <p><b style="color:var(--white)">Достижения.</b> Тратьте их на персональные рамки, маркеры на карте, бусты фракции или доступ к скрытым локациям.</p>
+  <h2 style="margin-top:36px">Быстрые <em>ответы</em></h2>
+  <div class="faq">
+    <details><summary>Можно ли загружать фото из галереи?</summary><p>Нет. Фото делаются только камерой приложения, чтобы каждый снимок был подлинным.</p></details>
+    <details><summary>Как близко нужно подойти?</summary><p>На 10–15 метров. Тогда индикатор расстояния меняется на «рядом».</p></details>
+    <details><summary>Можно ли играть без фракции?</summary><p>Да, одиночкой можно исследовать, снимать и получать достижения, но нельзя захватывать территорию.</p></details>
+    <details><summary>Можно ли состоять в нескольких фракциях или союзах?</summary><p>Нет. Фракция одна, союз тоже один за раз. Союз длится 7 дней.</p></details>
+    <details><summary>Можно ли добавлять свои локации?</summary><p>Да. Новое место на карте приносит достижение.</p></details>
+  </div>
+</div></div>
+
+<div class="view" id="contacts"><div class="page">
+  <h2><em>Контакты</em></h2>
+  <p>Вопросы, идеи или предложения о сотрудничестве? Свяжитесь с нами.</p>
+  <div class="grid g3">
+    <div class="step"><h3>EMAIL</h3><p>hello@travelloc.example</p></div>
+    <div class="step"><h3>ТЕЛЕФОН</h3><p>+7 (000) 000-00-00</p></div>
+    <div class="step"><h3>АДРЕС</h3><p>г. Город, ул. Примерная, д. 0</p></div>
+  </div>
+  <p style="margin-top:24px">Часы работы: пн–пт, 09:00–18:00</p>
+</div></div>
+</main>
+
+<footer><div class="fin">
+  <div><div class="logo" style="font-size:20px" onclick="show('home')">Travel<b>LOC</b></div>Найди. Сфотографируй. Захвати территорию.</div>
+  <div><a href="#" onclick="show('about');return false">О нас</a> · <a href="#" onclick="show('howpage');return false">Как это работает</a> · <a href="#" onclick="show('factions');return false">Фракции</a> · <a href="#" onclick="show('rewards');return false">Награды</a> · <a href="#" onclick="show('contacts');return false">Контакты</a></div>
+  <div>© 2026 TravelLOC. Все права защищены.</div>
+</div></footer>
+
+<script>
+var STEPS=[["📍","Найдите место","Смотрите парки, кафе, памятники и стрит-арт рядом или добавляйте свои. В 10–15 м расстояние меняется на «рядом»."],
+["📸","Сделайте фото","Селфи или кадр места камерой приложения, без галереи. Оно попадёт в ленту с именем, местом и датой."],
+["⭐","Получайте достижения","Первое фото места, новая локация, создание фракции, выигранный захват или ежедневные задания."],
+["🏴","Вступите во фракцию","Группа с общим чатом, репутацией и территорией. Одна фракция на игрока или игра в одиночку (одиночки не захватывают территорию)."],
+["⚔️","Захватывайте территорию","Местом управляет фракция с наибольшим числом активных качественных фото. Соперники могут вернуть его, превзойдя вас."],
+["🤝","Заключайте союзы","Объединяйтесь для совместных захватов. Союз длится 7 дней, и только один за раз."],
+["💬","Общайтесь","Личные, фракционные и союзные чаты, чтобы обсуждать, договариваться и планировать."],
+["🎯","Выполняйте задания","Ежедневные вызовы, например сфотографировать 3 новые локации или посетить место, где никто не был. Заходите каждый день за наградами."]];
+var WHY=[["🗺️","Город — ваше поле","Вы не просто гуляете. Вы исследуете, захватываете и соревнуетесь."],["👥","Командный дух","Во фракции вы не один. За вами команда."],["🔄","Всё меняется","Место, которое сегодня ваше, завтра могут занять. Это захватывает."],["🏆","Видимый прогресс","Достижения, репутация и цвет вашей фракции на карте. Всё в реальных местах вашего города."]];
+var ROLES=[["🐺","Одинокий волк","Исследует, снимает и получает достижения. Не захватывает территорию и остаётся полностью свободным."],["🛡️","Участник фракции","Борется за территорию, помогает фракции расти и участвует в захватах."],["👑","Лидер фракции","Управляет группой, заключает союзы и ведёт команду к контролю над городом."]];
+function cards(id,a){document.getElementById(id).innerHTML=a.map(function(x){return '<div class="step"><div class="e">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join('')}
+cards('steps',STEPS);cards('why',WHY);cards('roles',ROLES);cards('roles2',ROLES);
+cards('ach',[["🥇","Первый на месте","Будьте первым, кто сфотографировал локацию."],["📌","Картограф","Добавьте новое место на карту."],["🏴","Основатель","Создайте фракцию."],["⚔️","Завоеватель","Выиграйте захват территории."],["🎯","Ежедневный игрок","Выполняйте ежедневные задания."]]);
+cards('spend',[["🖼️","Персональные рамки","Выделите свои фото в ленте."],["📍","Маркеры на карте","Покажите свой стиль на карте."],["🚀","Бусты фракции","Дайте команде преимущество в захватах."],["🔒","Скрытые локации","Откройте эксклюзивные места, известные немногим."]]);
+document.getElementById('feed').innerHTML=[["mira_k","Вид на Тауэрский мост","12 окт. 2026","Первый кадр утра, туман над рекой!"],["dan.s","Пассаж Панорам","11 окт. 2026","Селфи под стеклянной крышей. Это место забирает наша фракция."],["yuki_t","Улица кошек в Янаке","10 окт. 2026","Нашёл трёх кошек ещё до прихода сюда."]].map(function(p){return '<div class="post"><div class="av">'+p[0][0].toUpperCase()+'</div><div><b>@'+p[0]+'</b> <small>· '+p[1]+' · '+p[2]+'</small><p>'+p[3]+'</p></div></div>'}).join('');
+document.getElementById('lead').innerHTML=[["Зелёные Волки",82],["Ночные Совы",64],["Городские Лисы",47]].map(function(f){return '<div class="lb"><span>'+f[0]+'</span><div><i style="width:'+f[1]+'%"></i></div><b>'+f[1]+'</b></div>'}).join('');
+(function(){var s=26,w=Math.sqrt(3)*s,f=['#052e16','#22c55e','#bbf7d0','#1a1a1a','#fff','#16a34a'],o='';
+for(var r=0;r<6;r++)for(var c=0;c<6;c++){var x=20+w/2+c*w+(r%2?w/2:0),y=30+r*s*1.5,p=[];
+for(var k=0;k<6;k++){var a=Math.PI/180*(60*k-30);p.push((x+s*.93*Math.cos(a)).toFixed(1)+','+(y+s*.93*Math.sin(a)).toFixed(1))}
+o+='<polygon points="'+p.join(' ')+'" fill="'+f[(r*3+c*5+(r*c))%6]+'" stroke="#0a0a0a" stroke-width="2"/>'}
+o+='<circle cx="170" cy="150" r="22" fill="none" stroke="#22c55e" stroke-width="3" opacity=".7"/><circle cx="170" cy="150" r="9" fill="#fff" stroke="#0a0a0a" stroke-width="3"/>';
+document.getElementById('hex').innerHTML=o})();
+var DATA={
+"Лондон":[["Вид на Тауэрский мост",51.5055,-0.0754,"bridge","Знаменитый разводной мост через Темзу. Лучший ракурс открывается с набережной напротив."],["Скрытый Neal’s Yard",51.5142,-0.1269,"street","Тихий разноцветный дворик в Ковент-Гардене с кафе и маленькими магазинами."],["Вершина Примроуз-Хилл",51.5393,-0.1608,"hill","Холм на севере города с панорамой центра Лондона, особенно красивой на закате."]],
+"Париж":[["Лестницы Монмартра",48.8867,2.3431,"hill","Крутые лестницы и узкие улочки вокруг холма Монмартр с видом на город."],["Мост канала Сен-Мартен",48.8718,2.3646,"bridge","Пешеходные мостики над тихим каналом, любимое место прогулок парижан."],["Пассаж Панорам",48.8710,2.3417,"street","Один из старейших крытых пассажей Парижа с лавками, кафе и стеклянной крышей."]],
+"Токио":[["Улица кошек в Янаке",35.7279,139.7667,"street","Старый квартал с деревянными домами, лестницей Юнаки-дандан и множеством уличных кошек."],["Угол Shibuya Sky",35.6585,139.7022,"hill","Смотровая площадка на крыше с видом на знаменитый перекрёсток Сибуя."],["Ворота храма Нэдзу",35.7270,139.7608,"bridge","Святилище с туннелем из красных ворот тории и спокойным садом."]],
+"Нью-Йорк":[["Парк Бруклинского моста",40.7003,-73.9967,"bridge","Набережный парк с видом на Манхэттен и Бруклинский мост."],["Конец Хай-Лайн",40.7480,-74.0048,"street","Парк на бывшей железной дороге, поднятый над улицами Манхэттена."],["Мостовые DUMBO",40.7033,-73.9881,"street","Мощёная улица под мостом с видом на Манхэттенский мост между кирпичными зданиями."]]};
+var cur=null,user=null,menu=document.getElementById('menu');
+Object.keys(DATA).forEach(function(c){
+  var b=document.createElement('button');b.className='city';b.innerHTML=c+'<span>+</span>';
+  var ul=document.createElement('ul');ul.className='places';
+  DATA[c].forEach(function(p){var li=document.createElement('li');li.textContent=p[0];li.onclick=function(e){e.stopPropagation();openPlace(c,p)};ul.appendChild(li)});
+  b.onclick=function(e){e.stopPropagation();var o=ul.classList.toggle('open');b.lastChild.textContent=o?'−':'+'};
+  menu.appendChild(b);menu.appendChild(ul)});
+menu.onclick=function(e){e.stopPropagation()};
+function toggleMenu(e,f){e.stopPropagation();if(f){window.scrollTo(0,0);menu.classList.add('open')}else menu.classList.toggle('open')}
+document.addEventListener('click',function(){menu.classList.remove('open')});
+function show(id){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===id)});
+  document.querySelectorAll('.nb[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===id)});menu.classList.remove('open');window.scrollTo(0,0)}
+function go(id){document.getElementById(id).scrollIntoView()}
+function scene(t){var g='<rect width="600" height="320" fill="#0f1a12"/><circle cx="480" cy="80" r="40" fill="#22c55e" opacity=".9"/>';
+  if(t=='bridge')g+='<rect y="230" width="600" height="90" fill="#052e16"/><path d="M40 230 Q300 60 560 230" stroke="#fff" stroke-width="8" fill="none"/>'+[100,160,220,300,380,440,500].map(function(x){return '<line x1="'+x+'" y1="230" x2="'+x+'" y2="'+(230-(120-Math.abs(x-300)*.4))+'" stroke="#22c55e" stroke-width="3"/>'}).join('')+'<rect x="20" y="226" width="560" height="10" fill="#fff"/>';
+  else if(t=='hill')g+='<path d="M0 240 L150 130 L260 210 L380 100 L600 250 L600 320 L0 320Z" fill="#14532d"/><path d="M0 280 L200 200 L400 260 L600 210 L600 320 L0 320Z" fill="#052e16"/><rect x="376" y="60" width="6" height="40" fill="#fff"/>';
+  else g+='<rect y="260" width="600" height="60" fill="#052e16"/>'+[40,130,230,340,450].map(function(x,i){var h=90+(i*37%70);return '<rect x="'+x+'" y="'+(260-h)+'" width="80" height="'+h+'" fill="#14532d"/><rect x="'+(x+14)+'" y="'+(272-h)+'" width="12" height="14" fill="#22c55e"/><rect x="'+(x+44)+'" y="'+(272-h)+'" width="12" height="14" fill="#fff"/>'}).join('');
+  return '<svg viewBox="0 0 600 320" role="img" aria-label="Фото локации">'+g+'</svg>'}
+function dist(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function showDist(){var d=document.getElementById('pDist'),n=document.getElementById('pNote');if(!(user&&cur))return;
+  var k=dist(user.lat,user.lng,cur[1],cur[2]);
+  if(k<=.015){d.textContent='Рядом';n.textContent='Вы в пределах 15 м. Пора делать фото!'}
+  else{d.textContent='≈ '+(k<1?Math.round(k*10)*100+' м':k<10?k.toFixed(1).replace('.',',')+' км':Math.round(k).toLocaleString('ru-RU')+' км');n.textContent='По прямой от вашего местоположения'}}
+function openPlace(c,p){cur=p;document.getElementById('pCity').textContent=c.toUpperCase();document.getElementById('pName').textContent=p[0];
+  document.getElementById('pPhoto').innerHTML=scene(p[3]);document.getElementById('pDesc').textContent=p[4];
+  document.getElementById('pDist').textContent='—';document.getElementById('pNote').textContent='';show('place');if(user)showDist();else locate()}
+function locate(){var n=document.getElementById('pNote');
+  if(!navigator.geolocation){n.textContent='Геолокация недоступна в этом браузере.';return}
+  n.textContent='Определяем местоположение…';
+  navigator.geolocation.getCurrentPosition(function(p){user={lat:p.coords.latitude,lng:p.coords.longitude};showDist()},
+    function(){n.textContent='Не удалось определить местоположение. Разрешите доступ к геолокации и нажмите кнопку.'},{timeout:10000})}
+function sendCb(){var n=document.getElementById('cn').value.trim(),p=document.getElementById('cp').value.trim(),o=document.getElementById('ok');
+  o.textContent=(n&&p)?'Спасибо, '+n+'! Мы скоро вам перезвоним.':'Пожалуйста, введите имя и номер телефона.';
+  if(n&&p){document.getElementById('cn').value='';document.getElementById('cp').value=''}}
+
+;(function(){
+var RU=document.documentElement.lang=='ru',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('h1 em').forEach(function(e){e.dataset.t=e.textContent});
+/* ticker */
+var TK=RU?["@mira_k захватил Тауэрский мост для GREEN WOLVES","NIGHT OWLS отбили лестницы Монмартра","союз: WOLVES + FOXES · 7 дней","@yuki_t первое фото: улица кошек в Янаке","новое задание: 3 новые локации","@dan.s +1 достижение: Первый на месте"]:["@mira_k captured Tower Bridge for GREEN WOLVES","NIGHT OWLS reclaimed Montmartre stairs","alliance formed: WOLVES + FOXES · 7 days","@yuki_t first photo: Yanaka cat street","new quest unlocked: 3 new locations","@dan.s +1 achievement: First on the spot"];
+var tk=document.createElement('div');tk.className='tick';
+var line='<span>▶ '+TK.join(' <b style="color:#15803d">◆</b> ')+' <b style="color:#15803d">◆</b> </span>';
+tk.innerHTML='<div class="trk">'+line+line+'</div>';
+document.querySelector('header').after(tk);
+/* terminal */
+var T=RU?["$ locate --nearby","> найдено 3 места · ближайшее: 12 м","$ snap --camera-only","> фото подтверждено ✓ опубликовано","$ claim --faction=green-wolves","> территория +1 · соперники уведомлены"]:["$ locate --nearby","> 3 spots found · nearest: 12 m","$ snap --camera-only","> photo verified ✓ posted to feed","$ claim --faction=green-wolves","> territory +1 · rivals alerted"];
+var hero=document.querySelector('.hero>div'),term=document.createElement('div');term.className='term';hero.appendChild(term);
+function mk(l){var d=document.createElement('div');d.className=l[0]=='$'?'cmd':'';term.appendChild(d);return d}
+if(RM){T.forEach(function(l){mk(l).textContent=l})}else(function run(){term.innerHTML='';var i=0;(function next(){if(i>=T.length){setTimeout(run,3800);return}var l=T[i++],d=mk(l),j=0;(function ch(){d.textContent=l.slice(0,++j);if(j<l.length)setTimeout(ch,26);else setTimeout(next,380)})()})()})();
+/* living map */
+var P=document.querySelectorAll('#hex polygon'),C=['#052e16','#22c55e','#bbf7d0','#1a1a1a','#fff','#16a34a'];
+var pin=document.querySelector('#hex circle');if(pin)pin.classList.add('pulse');
+if(!RM)setInterval(function(){P[Math.floor(Math.random()*P.length)].setAttribute('fill',C[Math.floor(Math.random()*C.length)])},650);
+/* matrix rain */
+var b=document.querySelector('.band');
+if(b&&!RM){var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:.25;pointer-events:none';b.prepend(c);
+var x=c.getContext('2d'),n,d,ch='01TRAVELLOC/<>▮';
+function sz(){c.width=b.clientWidth;c.height=b.clientHeight;n=Math.floor(c.width/16);d=[];for(var i=0;i<n;i++)d[i]=Math.random()*c.height/16}
+sz();addEventListener('resize',sz);
+setInterval(function(){if(!c.width)return;x.fillStyle='rgba(10,10,10,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22c55e';x.font='14px monospace';
+for(var i=0;i<n;i++){x.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,d[i]*16);if(d[i]*16>c.height&&Math.random()>.97)d[i]=0;d[i]++}},60)}
+/* scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.blk,.step,.post,.lb').forEach(function(e,i){e.classList.add('rv');io.observe(e)});
+})();
+</script>
+
+<!-- Ссылка возврата на сайт: видна только когда демо открыто отдельно, не внутри окна на странице проекта -->
+<a id="back-to-site" href="../../portfolio.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;padding:8px 12px;background:#0A0A0C;color:#F4F4F5;border:1px solid #3E3E4B;border-radius:3px;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;text-decoration:none">&larr; на сайт</a>
+<script>if (window.self !== window.top) { document.getElementById('back-to-site').hidden = true; }</script>
+</body>
+</html>

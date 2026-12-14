@@ -1,0 +1,62 @@
+/* ==========================================================
+   base.css — сброс стилей и базовая типографика
+   ========================================================== */
+
+/* Пиксельный шрифт заголовков. Положите файл в /fonts
+   под именем lcd-16x2-remastered.woff2 (или .ttf), и он подхватится. */
+@font-face {
+  font-family: "LCD 16x2 Remastered";
+  src: local("LCD 16x2 Remastered"),
+       url("../fonts/lcd-16x2-remastered.woff2") format("woff2"),
+       url("../fonts/lcd-16x2-remastered.ttf") format("truetype");
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+/* Все заголовки h1 набираются одним шрифтом: пиксельным */
+h1 { margin: 0; font-family: var(--font-pixel); font-weight: 400; }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+
+/* Видимый фокус для клавиатуры */
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Ссылка «Перейти к содержимому» для клавиатурной навигации */
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  padding: 10px 14px; background: var(--blue); color: var(--bg-base);
+  font-family: var(--font-mono); font-size: 13px; border-radius: var(--radius-s);
+}
+.skip-link:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Общий контейнер */
+.container { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--page-pad); }
+
+/* Типографика */
+.pixel { font-family: var(--font-pixel); font-weight: 400; letter-spacing: .02em; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--text-muted); }
+.lead { max-width: 660px; color: var(--text-secondary); font-size: 17px; line-height: 1.6; }
+.page-title { font-family: var(--font-pixel); font-weight: 400; font-size: clamp(32px, 5vw, 44px); line-height: 1.15; }
+.h2 { font-family: var(--font-pixel); font-weight: 400; font-size: 24px; line-height: 1.3; }

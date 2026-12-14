@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Контакты | P/A</title>
+<meta content="Оставьте заявку или напишите на почту: пообщаемся лично о вашей проблеме и способах её решения." data-i18n-attrs="content" name="description"/>
+<meta content="#0A0A0C" name="theme-color"/>
+<link href="img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Шрифты: Inter (текст), JetBrains Mono (консоль и списки), Coda Caption (только знак P/A).
+       Пиксельный шрифт заголовков подключается файлом из /fonts, см. css/base.css -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Coda+Caption:wght@800&amp;text=P%2FA&amp;display=swap" rel="stylesheet"/>
+<!-- Стили: переменные, основа, шапка и подвал, компоненты, страницы, анимации -->
+<link href="css/tokens.css" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/layout.css" rel="stylesheet"/>
+<link href="css/components.css" rel="stylesheet"/>
+<link href="css/pages.css" rel="stylesheet"/>
+<link href="css/project.css" rel="stylesheet"/>
+<link href="css/animations.css" rel="stylesheet"/>
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n href="#main">К содержимому</a>
+<!-- ===== Шапка, меню и переключатель языка ===== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Основное меню" class="nav" data-i18n-attrs="aria-label" id="site-nav">
+<ul class="nav__list">
+<li class="nav__item">
+<a class="nav__link" data-i18n href="catalog.html">Каталог</a>
+<div class="dropdown">
+<a data-i18n href="custom.html">Разработка под заказ</a>
+<a data-i18n href="portfolio.html">Портфолио</a>
+</div>
+</li>
+<li class="nav__item">
+<a class="nav__link" data-i18n href="about.html">Обо мне</a>
+</li>
+<li class="nav__item">
+<a aria-current="page" class="nav__link" data-i18n href="contacts.html">Контакты</a>
+</li>
+</ul>
+</nav>
+<div class="header-tools">
+<div aria-label="Язык сайта" class="lang" data-i18n-attrs="aria-label" role="group">
+<button aria-pressed="true" data-lang="ru" type="button">RU</button>
+<button aria-pressed="false" data-lang="en" type="button">EN</button>
+</div>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" data-i18n type="button">Меню</button>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="brand-bar"><span></span><span></span><span></span></div>
+<main id="main">
+<div class="container page-head">
+<h1 class="page-title" data-i18n>Контакты</h1>
+<p class="lead" data-i18n>Оставьте заявку, и мы лично пообщаемся о вашей проблеме и способах её решения.</p>
+</div>
+<div class="container page-body">
+<div class="contacts-layout">
+<div class="contact-blocks">
+<div class="contact-block" data-reveal="" id="ask">
+<h2 data-i18n>Оставить заявку</h2>
+<p data-i18n>Заполните форму рядом, это самый быстрый способ связаться.</p>
+</div>
+<div class="contact-block" data-reveal="" id="phone">
+<h2 data-i18n>Телефон и email</h2>
+<a href="mailto:anisimovprokot@yandex.ru">anisimovprokot@yandex.ru</a>
+<!-- Телефон подставляется скриптом из js/config.js, если он указан -->
+<div data-contact-phone="" hidden=""></div>
+</div>
+<!-- Соцсети подставляются скриптом из js/config.js, пока список пуст блок скрыт -->
+<div class="contact-block" data-contact-socials="" hidden="" id="social">
+<h2 data-i18n>Соцсети</h2>
+</div>
+</div>
+<div id="request">
+<div class="window" data-reveal="">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title" data-i18n>заявка</span>
+</div>
+<!-- Отправка настраивается в js/config.js и js/form.js -->
+<form class="form" data-form="" novalidate="">
+<h2 class="form__title pixel" data-i18n>Заявка на обратную связь</h2>
+<label class="field"><span class="visually-hidden" data-i18n>ФИО или название компании</span>
+<input autocomplete="name" data-i18n-attrs="placeholder" name="name" placeholder="ФИО/Наименование компании" required="" type="text"/></label>
+<label class="field"><span class="visually-hidden" data-i18n>Email или номер телефона</span>
+<input autocomplete="email" data-i18n-attrs="placeholder" name="contact" placeholder="email/номер тел." required="" type="text"/></label>
+<label class="field"><span class="visually-hidden" data-i18n>Удобное время для связи</span>
+<input data-i18n-attrs="placeholder" name="time" placeholder="Время в которое удобно общаться" type="text"/></label>
+<!-- Поле-ловушка для ботов, человеку не видно -->
+<div aria-hidden="true" class="form__trap"><input autocomplete="off" name="_honey" tabindex="-1" type="text"/></div>
+<label class="consent">
+<input name="consent" type="checkbox"/>
+<span aria-hidden="true" class="consent__box">✓</span>
+<span data-i18n>Соглашаюсь на обработку личных данных</span>
+</label>
+<button class="btn btn--primary" data-i18n type="submit">Отправить</button>
+<p aria-live="polite" class="form__status" role="status"></p>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ===== Подвал ===== -->
+<footer class="site-footer">
+<div class="container site-footer__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Нижнее меню" class="footer-nav" data-i18n-attrs="aria-label">
+<a data-i18n href="catalog.html">Каталог</a>
+<a data-i18n href="about.html">Обо мне</a>
+<a data-i18n href="contacts.html">Контакты</a>
+<span class="copy" data-i18n>© 2026 Потап</span>
+</nav>
+</div>
+</footer>
+<!-- Скрипты (все с defer): настройки, перевод, меню, появление блоков -->
+<script defer="" src="js/config.js"></script>
+<script defer="" src="js/lang-en.js"></script>
+<script defer="" src="js/i18n.js"></script>
+<script defer="" src="js/nav.js"></script>
+<script defer="" src="js/reveal.js"></script>
+<script defer="" src="js/form.js"></script>
+<script defer="" src="js/contacts.js"></script>
+</body>
+</html>

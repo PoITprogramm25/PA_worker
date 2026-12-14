@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>P/A: готовые решения для бизнеса в один клик</title>
+<meta content="Потап, ИТ-специалист. Готовые проекты, разработка под заказ, менторство и поддержка. Приложения, сайты, дизайн в Figma, исправление ошибок." data-i18n-attrs="content" name="description"/>
+<meta content="#0A0A0C" name="theme-color"/>
+<link href="img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Шрифты: Inter (текст), JetBrains Mono (консоль и списки), Coda Caption (только знак P/A).
+       Пиксельный шрифт заголовков подключается файлом из /fonts, см. css/base.css -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Coda+Caption:wght@800&amp;text=P%2FA&amp;display=swap" rel="stylesheet"/>
+<!-- Стили: переменные, основа, шапка и подвал, компоненты, страницы, анимации -->
+<link href="css/tokens.css" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/layout.css" rel="stylesheet"/>
+<link href="css/components.css" rel="stylesheet"/>
+<link href="css/pages.css" rel="stylesheet"/>
+<link href="css/project.css" rel="stylesheet"/>
+<link href="css/animations.css" rel="stylesheet"/>
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n href="#main">К содержимому</a>
+<!-- ===== Шапка, меню и переключатель языка ===== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Основное меню" class="nav" data-i18n-attrs="aria-label" id="site-nav">
+<ul class="nav__list">
+<li class="nav__item">
+<a class="nav__link" data-i18n href="catalog.html">Каталог</a>
+<div class="dropdown">
+<a data-i18n href="custom.html">Разработка под заказ</a>
+<a data-i18n href="portfolio.html">Портфолио</a>
+</div>
+</li>
+<li class="nav__item">
+<a class="nav__link" data-i18n href="about.html">Обо мне</a>
+</li>
+<li class="nav__item">
+<a class="nav__link" data-i18n href="contacts.html">Контакты</a>
+</li>
+</ul>
+</nav>
+<div class="header-tools">
+<div aria-label="Язык сайта" class="lang" data-i18n-attrs="aria-label" role="group">
+<button aria-pressed="true" data-lang="ru" type="button">RU</button>
+<button aria-pressed="false" data-lang="en" type="button">EN</button>
+</div>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" data-i18n type="button">Меню</button>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="brand-bar"><span></span><span></span><span></span></div>
+<main id="main">
+<!-- ===== 1. Первый экран ===== -->
+<section class="hero">
+<div aria-hidden="true" class="hero__stripes">
+<span style="--d:.1s"></span><span style="--d:.22s"></span><span style="--d:.34s"></span>
+</div>
+<div class="container hero__inner">
+<div class="hero__copy">
+<p class="hero__eyebrow rise" data-i18n style="--d:.2s">Потап, ИТ-специалист</p>
+<h1 class="hero__title rise" data-i18n style="--d:.35s">Готовые решения для бизнеса</h1>
+<p class="hero__sub rise" style="--d:.7s"><span data-i18n>В один клик</span><span aria-hidden="true" class="cursor"></span></p>
+<div class="btn-row rise" style="--d:1s">
+<a class="btn btn--primary" data-i18n href="contacts.html#request">Оставить заявку</a>
+<a class="btn" data-i18n href="catalog.html">Смотреть каталог</a>
+</div>
+<p class="hero__tags rise" data-i18n style="--d:1.3s">готовые проекты · разработка под заказ · менторство и поддержка</p>
+</div>
+<!-- Окно-терминал: строки печатаются скриптом js/terminal.js -->
+<div aria-label="Что входит в готовое решение" class="window hero__terminal terminal rise" data-i18n-attrs="aria-label" data-terminal="" role="img" style="--d:.5s">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title">~/p-a</span>
+</div>
+<div class="terminal__body">
+<span class="t-line"><span class="t-ok">[ok]</span> <span data-i18n>внедряю</span></span>
+<span class="t-line"><span class="t-ok">[ok]</span> <span data-i18n>настраиваю</span></span>
+<span class="t-line"><span class="t-ok">[ok]</span> <span data-i18n>обучаю</span></span>
+<span class="t-line t-line--last"><span class="t-prompt">›</span> <span data-i18n>запуск за один клик</span><span aria-hidden="true" class="cursor"></span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== 2. Знакомство и три направления ===== -->
+<section class="section intro" id="intro">
+<div class="container">
+<div class="section__head">
+<h2 class="pixel section__title" data-i18n data-reveal="">ПРИВЕТ, я Потап. Помогаю бизнесу расти с помощью технологий.</h2>
+<p class="lead" data-i18n data-reveal="">Работая со мною вы получите не просто набор файлов с кодом, а рабочий инструмент для заработка. Или же разработаем его под ваши задачи.</p>
+</div>
+<div class="service-grid">
+<article class="service-card" data-reveal="">
+<span class="service-card__index">01 /</span>
+<h3 class="service-card__title" data-i18n>Готовые решения «под ключ»</h3>
+<hr/>
+<div class="service-card__body">
+<p data-i18n>Устали от бесконечных правок и срывов дедлайнов?</p>
+<p data-i18n>Попробуйте уже готовый, проверенный проект.</p>
+<p data-i18n>Внедряю, настраиваю, обучаю. Вы начинаете работать сразу, а не через полгода.</p>
+</div>
+<a class="service-card__link" data-i18n href="catalog.html">в каталог</a>
+</article>
+<article class="service-card" data-delay="1" data-reveal="">
+<span class="service-card__index">02 /</span>
+<h3 class="service-card__title" data-i18n>Разработка под заказ</h3>
+<hr/>
+<div class="service-card__body">
+<p data-i18n>Нужна уникальная логика или интеграция со сложным сервисом?</p>
+<p data-i18n>Спроектирую архитектуру с нуля.</p>
+<p data-i18n>Учитываю и изучаю ваши бизнес-процессы, а не просто пишу код по шаблону.</p>
+</div>
+<a class="service-card__link" data-i18n href="custom.html">подробнее</a>
+</article>
+<article class="service-card" data-delay="2" data-reveal="">
+<span class="service-card__index">03 /</span>
+<h3 class="service-card__title" data-i18n>Менторство и поддержка</h3>
+<hr/>
+<div class="service-card__body">
+<p data-i18n>Купили проект, но страшно трогать код?</p>
+<p data-i18n>Останусь на связи.</p>
+<p data-i18n>Помогу развернуть, объясню, как всё устроено, и прикрою в случае технических форс-мажоров.</p>
+</div>
+<a class="service-card__link" data-i18n href="contacts.html#request">обсудить</a>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== 3. Форматы работы ===== -->
+<section class="section" id="formats">
+<div class="container">
+<div class="section__head">
+<h2 class="pixel section__title" data-i18n data-reveal="">Варианты форматов работы над вашим проектом</h2>
+<p class="lead" data-i18n data-reveal="">Выбирайте удобный вам формат и приступим к работе в первые же дни!</p>
+</div>
+
+<div class="format-grid">
+<article class="window" data-reveal="">
+<div class="window__head"><span class="dot dot--blue"></span><span data-i18n>вариант 1</span></div>
+<div class="format-card__body">
+<h3 class="--font-mono" data-i18n>Дистанционно</h3>
+<p class="format-card__text" data-i18n>Работаем онлайн из любой точки: связь в мессенджере и по видео, файлы и доступы в облаке.</p>
+<ul class="arrow-list">
+<li data-i18n>видеосвязь и мессенджеры</li>
+<li data-i18n>доступы и файлы в облаке</li>
+<li data-i18n>старт в первые же дни</li>
+</ul>
+</div>
+</article>
+<article class="window" data-delay="1" data-reveal="">
+<div class="window__head"><span class="dot dot--purple"></span><span data-i18n>вариант 2</span></div>
+<div class="format-card__body">
+<h3 class="--font-mono" data-i18n>Очно</h3>
+<p class="format-card__text" data-i18n>Личная встреча, чтобы обсудить задачу и показать результат вживую.</p>
+<ul class="arrow-list arrow-list--purple">
+<li data-i18n>встреча в удобном месте</li>
+<li data-i18n>обсуждение задачи лицом к лицу</li>
+<li data-i18n>старт в первые же дни</li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== 4. Примеры работ ===== -->
+<section class="section" id="works">
+<div class="container">
+<div class="section__head">
+<h2 class="pixel section__title" data-i18n data-reveal="">Примеры работ</h2>
+<p class="lead" data-i18n data-reveal="">Проекты, которые можно открыть и посмотреть вживую.</p>
+</div>
+<div class="mini-grid">
+<a class="window mini-card" data-reveal="" href="hcs.html">
+<img alt="Страница демо-инструмента HCS" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/hcs.webp" width="960"/>
+<span class="mini-card__body"><span class="mini-card__name">HCS</span><span class="mini-card__tag" data-i18n>демо-инструмент для показа разработанного функционала</span></span>
+</a>
+<a class="window mini-card" data-reveal="" href="travelloc.html">
+<img alt="Главная страница лендинга TravelLOC" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/travelloc.webp" width="960"/>
+<span class="mini-card__body"><span class="mini-card__name">TravelLOC</span><span class="mini-card__tag" data-i18n>лендинг приложения для знакомства пользователей с ним</span></span>
+</a>
+<a class="window mini-card" data-reveal="" href="steady.html">
+<img alt="Главная страница сайта Steady" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/steady.webp" width="960"/>
+<span class="mini-card__body"><span class="mini-card__name">Steady</span><span class="mini-card__tag" data-i18n>информационный сайт о социальных проблемах среди мужчин</span></span>
+</a>
+<a class="window mini-card" data-reveal="" href="pet-app.html">
+<img alt="Страница описания приложения Pet-app" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/pet-app.webp" width="960"/>
+<span class="mini-card__body"><span class="mini-card__name">Pet-app</span><span class="mini-card__tag" data-i18n>сайт мобильного приложения с интерактивным объектом</span></span>
+</a>
+</div>
+<div class="section__more"><a class="btn" data-i18n href="portfolio.html">Все проекты</a></div>
+</div>
+</section>
+<!-- ===== 5. Заявка ===== -->
+<section class="section" id="request">
+<div class="container request">
+<div class="request__left" data-reveal="">
+<h2 class="request__title" data-i18n>Заинтересовал?</h2>
+<p class="lead" data-i18n>Тогда заполните анкету заявки и пообщаемся лично о вашей проблеме и способах её решения.</p>
+<p class="prompt-line"><span data-i18n>жду вашу заявку</span><span aria-hidden="true" class="cursor"></span></p>
+</div>
+<div class="window" data-reveal="">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title" data-i18n>заявка</span>
+</div>
+<!-- Отправка настраивается в js/config.js и js/form.js -->
+<form class="form" data-form="" novalidate="">
+<h2 class="--font-mono" data-i18n>Заявка на обратную связь</h2>
+<label class="field"><span class="visually-hidden" data-i18n>ФИО или название компании</span>
+<input autocomplete="name" data-i18n-attrs="placeholder" name="name" placeholder="ФИО/Наименование компании" required="" type="text"/></label>
+<label class="field"><span class="visually-hidden" data-i18n>Email или номер телефона</span>
+<input autocomplete="email" data-i18n-attrs="placeholder" name="contact" placeholder="email/номер тел." required="" type="text"/></label>
+<label class="field"><span class="visually-hidden" data-i18n>Удобное время для связи</span>
+<input data-i18n-attrs="placeholder" name="time" placeholder="Время в которое удобно общаться" type="text"/></label>
+<!-- Поле-ловушка для ботов, человеку не видно -->
+<div aria-hidden="true" class="form__trap"><input autocomplete="off" name="_honey" tabindex="-1" type="text"/></div>
+<label class="consent">
+<input name="consent" type="checkbox"/>
+<span aria-hidden="true" class="consent__box">✓</span>
+<span data-i18n>Соглашаюсь на обработку личных данных</span>
+</label>
+<button class="btn btn--primary" data-i18n type="submit">Отправить</button>
+<p aria-live="polite" class="form__status" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- ===== Подвал ===== -->
+<footer class="site-footer">
+<div class="container site-footer__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Нижнее меню" class="footer-nav" data-i18n-attrs="aria-label">
+<a data-i18n href="catalog.html">Каталог</a>
+<a data-i18n href="about.html">Обо мне</a>
+<a data-i18n href="contacts.html">Контакты</a>
+<span class="copy" data-i18n>© 2026 Потап</span>
+</nav>
+</div>
+</footer>
+<!-- Скрипты (все с defer): настройки, перевод, меню, появление блоков -->
+<script defer="" src="js/config.js"></script>
+<script defer="" src="js/lang-en.js"></script>
+<script defer="" src="js/i18n.js"></script>
+<script defer="" src="js/nav.js"></script>
+<script defer="" src="js/reveal.js"></script>
+<script defer="" src="js/form.js"></script>
+<script defer="" src="js/terminal.js"></script>
+</body>
+</html>

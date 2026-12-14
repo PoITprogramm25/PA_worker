@@ -1,0 +1,178 @@
+/* ==========================================================
+   pages.css — стили блоков и страниц
+   Порядок: первый экран → знакомство → форматы → портфолио
+   → форма заявки → каталог → под заказ → обо мне → контакты
+   ========================================================== */
+
+/* ---------- Первый экран ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(620px, 90vh, 760px); display: flex; align-items: stretch;
+}
+/* Сетка на фоне */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 60px 60px; /* линии сетки: 1px */
+}
+.hero__inner {
+  display: grid; grid-template-columns: 1fr 460px; gap: 40px; width: 100%;
+  padding-block: 120px 32px;
+}
+.hero__copy { grid-column: 1; align-self: end; display: grid; gap: 14px; justify-items: start; }
+.hero__terminal { grid-column: 2; grid-row: 1; align-self: start; margin-top: 24px; }
+.hero__eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+.hero__eyebrow::before { content: "$ "; color: var(--blue); font-weight: 700; }
+.hero__title { font-family: var(--font-pixel); font-size: clamp(28px, 4.6vw, 54px); line-height: 1.8; letter-spacing: .02em; text-transform: uppercase; font-weight: 400; }
+.hero__sub { font-family: var(--font-pixel); font-size: clamp(18px, 2.4vw, 28px); color: #9b9b9b; text-transform: uppercase; margin-top: -6px; }
+.hero .btn-row { margin-top: 18px; }
+.hero__tags { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 28px; }
+
+/* Три фирменные полосы, под наклоном */
+.hero__stripes {
+  position: absolute; left: 60%; top: 112%; width: 1200px; z-index: -1;
+  display: grid; gap: var(--stripe-gap); transform-origin: 0 0; transform: rotate(-30deg); pointer-events: none;
+}
+.hero__stripes span { display: block; height: var(--stripe); }
+.hero__stripes span:nth-child(1) { background: var(--red); }
+.hero__stripes span:nth-child(2) { background: var(--blue); }
+.hero__stripes span:nth-child(3) { background: var(--purple); }
+
+/* Терминал */
+.terminal__body { padding: 20px 20px 22px; display: grid; gap: 6px; font-family: var(--font-mono); font-size: 14px; line-height: 22px; color: var(--text-secondary); }
+.t-line { display: block; }
+.t-ok { color: var(--blue); }
+.t-prompt { color: var(--purple-text); }
+.t-line--last { color: var(--text-primary); }
+
+/* ---------- Знакомство и три карточки ---------- */
+.section__title { font-family: var(--font-pixel); font-weight: 400; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.5; max-width: 980px; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+.service-card {
+  --accent: var(--red); --accent-text: var(--red-text); --glow: rgba(159, 17, 17, .3);
+  display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 28px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-l);
+  transition: border-color .25s, background .25s, box-shadow .25s, transform .25s var(--ease);
+}
+.service-card:nth-child(2) { --accent: var(--blue); --accent-text: var(--blue); --glow: rgba(44, 161, 219, .28); }
+.service-card:nth-child(3) { --accent: var(--purple); --accent-text: var(--purple-text); --glow: rgba(123, 36, 152, .3); }
+.service-card:hover { border-color: var(--accent); background: var(--bg-raised); box-shadow: 0 6px 18px var(--glow); transform: translateY(-3px); }
+.service-card__index { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); transition: color .25s; }
+.service-card:hover .service-card__index { color: var(--text-primary); }
+.service-card__title { font-family: var(--font-mono); font-size: 26px; line-height: 1.35; font-weight: 400; }
+.service-card hr { width: 100%; height: 1px; margin: 0; border: 0; background: var(--border-subtle); }
+.service-card__body { display: grid; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.service-card__body p:nth-child(2) { color: var(--text-primary); font-weight: 500; }
+
+/* ---------- Форматы работы ---------- */
+.format-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.format-card__body { display: grid; gap: 14px; padding: 16px 24px 14px; align-content: start; }
+.format-card__title { font-family: var(--font-pixel); font-size: 22px; font-weight: 400; }
+.format-card__text { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+/* ---------- Превью проектов на главной ---------- */
+.mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.mini-card { display: grid; align-content: start; transition: border-color .25s, transform .25s var(--ease); }
+.mini-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+.mini-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border-subtle); }
+.mini-card__body { display: grid; gap: 4px; padding: 16px 18px 20px; }
+.mini-card__name { font-family: var(--font-mono); font-size: 16px; font-weight: 700; }
+.mini-card__tag { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.section__more { margin-top: 28px; }
+
+/* ---------- Заявка ---------- */
+.request { display: grid; grid-template-columns: 1fr 540px; gap: 40px; align-items: start; }
+.request__title { font-family: var(--font-pixel); font-size: clamp(30px, 5vw, 48px); line-height: 1.2; font-weight: 400; }
+.request__left { display: grid; gap: 20px; }
+.prompt-line { font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+.prompt-line::before { content: "> "; color: var(--blue); font-weight: 700; }
+
+/* ---------- Заголовок внутренней страницы ---------- */
+.page-head { display: grid; gap: 18px; padding-block: 72px 44px; }
+
+/* ---------- Каталог ---------- */
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.project-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border-subtle); }
+.project-card__body { display: grid; gap: 12px; padding: 24px; align-content: start; }
+.project-card__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.project-card__title h2 { font-family: var(--font-pixel); font-size: 22px; }
+.project-card__tag { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.project-card__text { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.project-card .btn-row { margin-top: 6px; }
+
+/* Полоса с призывом внизу страницы */
+.cta-band {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  margin-top: 48px; padding: 28px; background: var(--bg-surface);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-l);
+}
+.cta-band p { font-family: var(--font-mono); font-size: 16px; font-weight: 500; }
+
+/* ---------- Разработка под заказ ---------- */
+.service-list { border-top: 1px solid var(--border-subtle); }
+.service-row {
+  display: grid; grid-template-columns: 40px 300px 1fr; gap: 24px; align-items: center;
+  padding-block: 24px; border-bottom: 1px solid var(--border-subtle);
+}
+.service-row__num { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
+.service-row h2 { font-family: var(--font-mono); font-size: 36px; }
+.service-row p { color: var(--text-secondary); font-size: 15px; }
+.approach { margin-top: 44px; padding: 28px; display: grid; gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-l); }
+.approach h2 { font-family: var(--font-pixel); font-size: 18px; margin-bottom: 4px; }
+
+/* ---------- Портфолио: отдельный блок на каждый проект ---------- */
+.project-stack { display: grid; gap: 28px; }
+.project-block { scroll-margin-top: 24px; }
+.project-block__row { display: grid; grid-template-columns: 520px 1fr; }
+.project-block__preview { border-right: 1px solid var(--border-subtle); background: var(--bg-base); }
+.project-block__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.project-block__details { display: grid; gap: 14px; padding: 32px; align-content: start; }
+
+/* ---------- Обо мне ---------- */
+.about-section { display: grid; grid-template-columns: 320px 1fr; gap: 40px; padding-block: 36px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 16px; }
+.about-section h2 { font-family: var(--font-mono); font-size: 36px; line-height: 1.3; }
+.about-section__body { display: grid; gap: 14px; align-content: start; }
+.about-section__body p { font-size: 16px; line-height: 1.6; }
+.about-quote { font-size: 20px !important; line-height: 1.5 !important; }
+.steps { display: grid; gap: 14px; }
+.steps li { display: flex; gap: 16px; align-items: baseline; font-size: 16px; }
+.steps li::before { content: counter(step); counter-increment: step; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--blue); }
+.steps { counter-reset: step; }
+
+/* ---------- Контакты ---------- */
+.contacts-layout { display: grid; grid-template-columns: 1fr 540px; gap: 40px; align-items: start; }
+.contact-blocks { display: grid; gap: 28px; }
+.contact-block { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 16px; }
+.contact-block h2 { font-family: var(--font-mono); font-size: 32px; }
+.contact-block p, .contact-block a { font-size: 14px; color: var(--text-secondary); }
+.contact-block a { font-family: var(--font-mono); font-size: 13px; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.contact-block a:hover { text-decoration-color: var(--blue); }
+
+/* ---------- Планшет и телефон ---------- */
+@media (max-width: 1020px) {
+  .mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .project-block__row { grid-template-columns: 1fr; }
+  .project-block__preview { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .project-block__preview img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__terminal { grid-column: 1; grid-row: 2; margin-top: 8px; }
+  .hero__copy { grid-row: 1; }
+  .hero__stripes { left: 55%; }
+  .service-grid, .format-grid, .project-grid, .request, .contacts-layout { grid-template-columns: 1fr; }
+  .about-section { grid-template-columns: 1fr; gap: 14px; }
+  .service-row { grid-template-columns: 32px 1fr; }
+  .service-row p { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  .mini-grid { grid-template-columns: 1fr; }
+  .form { padding: 20px; }
+}
+
+/* Ссылка внизу карточки услуги */
+.service-card__link { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--accent-text); }
+.service-card__link::after { content: " →"; }
+.service-card__link:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -1,0 +1,50 @@
+/* ==========================================================
+   tokens.css — переменные дизайна: цвета, шрифты, размеры.
+   Значения совпадают с макетом в Figma («Редизайн варианта №2»).
+   ========================================================== */
+:root {
+  /* Поверхности */
+  --bg-base: #0A0A0C;
+  --bg-surface: #111115;
+  --bg-raised: #18181E;
+  --border-subtle: #26262F;
+  --border-strong: #3E3E4B;
+
+  /* Текст */
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #6E6E78;
+
+  /* Фирменные цвета (красный, синий, фиолетовый) */
+  --red: #9F1111;
+  --blue: #2CA1DB;
+  --purple: #7B2498;
+  /* Светлые версии для мелкого текста на тёмном фоне */
+  --red-text: #E5534B;
+  --purple-text: #B66DD3;
+
+  /* Шрифты. Пиксельный подключается файлом из /fonts (см. base.css),
+     пока файла нет, вместо него работает моноширинный запасной. */
+  --font-pixel: "LCD 16x2 Remastered", "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Coda Caption", "JetBrains Mono", sans-serif;
+
+  /* Скругления */
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+
+  /* Сетка */
+  --max-width: 1440px;
+  --page-pad: clamp(20px, 3vw, 24px);
+
+  /* Толщина линий: одна на весь сайт */
+  --line: 1px;          /* рамки, разделители, сетка */
+  --line-accent: 1.5px;   /* цветные черты: подчёркивание меню, полоса под шапкой */
+  --stripe: 42px;       /* толщина трёх полос внизу справа на первом экране */
+  --stripe-gap: 16px;   /* промежуток между полосами */
+
+  /* Анимация */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

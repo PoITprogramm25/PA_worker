@@ -1,0 +1,85 @@
+/* ==========================================================
+   components.css — кнопки, окна-терминалы, карточки, форма
+   ========================================================== */
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 13px 22px; border-radius: var(--radius-s);
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500; line-height: 1.2;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary);
+  transition: background .2s, border-color .2s, box-shadow .2s, transform .2s var(--ease);
+}
+.btn:hover { border-color: var(--text-secondary); }
+.btn--primary { background: var(--blue); border-color: var(--blue); color: var(--bg-base); font-weight: 700; }
+.btn--primary::before { content: ">"; }
+.btn--primary:hover { box-shadow: 0 6px 24px rgba(44, 161, 219, .4); transform: translateY(-1px); border-color: var(--blue); }
+.btn:disabled { cursor: not-allowed; background: var(--border-subtle); border-color: var(--border-subtle); color: var(--text-muted); box-shadow: none; transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Окно в стиле терминала ---------- */
+.window {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l); overflow: hidden;
+}
+.window__head {
+  display: flex; align-items: center; gap: 8px; padding: 11px 16px;
+  background: var(--bg-raised); border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot--red { background: var(--red); }
+.dot--blue { background: var(--blue); }
+.dot--purple { background: var(--purple); }
+.window__title { margin-left: 8px; }
+
+/* ---------- Карточка со стрелочным списком ---------- */
+.arrow-list { display: grid; gap: 8px; font-family: var(--font-mono); font-size: 13px; }
+.arrow-list li::before { content: "›"; color: var(--blue); margin-right: 8px; }
+.arrow-list--purple li::before { color: var(--purple-text); }
+
+/* ---------- Форма заявки ---------- */
+.form { display: grid; gap: 14px; padding: 28px 28px 32px; }
+.form__title { font-family: var(--font-mono); font-size: 32px; line-height: 1.3; }
+.field {
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 4px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field::before { content: ">"; color: var(--blue); font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
+.field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(44, 161, 219, .18); }
+.field input {
+  flex: 1; min-width: 0; padding: 13px 0; background: none; border: 0; outline: 0;
+  font-family: var(--font-mono); font-size: 13px;
+}
+.field input::placeholder { color: var(--text-muted); }
+.field.is-invalid { border-color: var(--red-text); }
+
+/* Скрытое поле-ловушка для ботов */
+.form__trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+/* Согласие на обработку данных */
+.consent { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+.consent input { position: absolute; opacity: 0; }
+.consent__box {
+  display: grid; place-items: center; width: 20px; height: 20px; flex: none;
+  background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 3px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: transparent;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.consent input:checked + .consent__box { background: var(--blue); border-color: var(--blue); color: var(--bg-base); }
+.consent input:focus-visible + .consent__box { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.form__status { min-height: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+.form__status.is-ok { color: var(--blue); }
+.form__status.is-error { color: var(--red-text); }
+
+/* ---------- Сенсорные экраны: крупнее кнопки, без наведения ---------- */
+@media (hover: none) {
+  .btn { min-height: 44px; }
+  .service-card:hover, .mini-card:hover { transform: none; box-shadow: none; }
+}
+@media (max-width: 560px) {
+  .btn-row .btn { flex: 1 1 auto; justify-content: center; }
+  .cta-band .btn { width: 100%; justify-content: center; }
+}

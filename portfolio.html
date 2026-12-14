@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Портфолио | P/A</title>
+<meta content="Проекты с демо-версиями: HCS, TravelLOC, Steady, Pet-app. Каждый можно запустить прямо на странице." data-i18n-attrs="content" name="description"/>
+<meta content="#0A0A0C" name="theme-color"/>
+<link href="img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Шрифты: Inter (текст), JetBrains Mono (консоль и списки), Coda Caption (только знак P/A).
+       Пиксельный шрифт заголовков подключается файлом из /fonts, см. css/base.css -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Coda+Caption:wght@800&amp;text=P%2FA&amp;display=swap" rel="stylesheet"/>
+<!-- Стили: переменные, основа, шапка и подвал, компоненты, страницы, анимации -->
+<link href="css/tokens.css" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/layout.css" rel="stylesheet"/>
+<link href="css/components.css" rel="stylesheet"/>
+<link href="css/pages.css" rel="stylesheet"/>
+<link href="css/project.css" rel="stylesheet"/>
+<link href="css/animations.css" rel="stylesheet"/>
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n href="#main">К содержимому</a>
+<!-- ===== Шапка, меню и переключатель языка ===== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Основное меню" class="nav" data-i18n-attrs="aria-label" id="site-nav">
+<ul class="nav__list">
+<li class="nav__item">
+<a aria-current="page" class="nav__link" data-i18n href="catalog.html">Каталог</a>
+<div class="dropdown">
+<a data-i18n href="custom.html">Разработка под заказ</a>
+<a data-i18n href="portfolio.html">Портфолио</a>
+</div>
+</li>
+<li class="nav__item">
+<a class="nav__link" data-i18n href="about.html">Обо мне</a>
+</li>
+<li class="nav__item">
+<a class="nav__link" data-i18n href="contacts.html">Контакты</a>
+</li>
+</ul>
+</nav>
+<div class="header-tools">
+<div aria-label="Язык сайта" class="lang" data-i18n-attrs="aria-label" role="group">
+<button aria-pressed="true" data-lang="ru" type="button">RU</button>
+<button aria-pressed="false" data-lang="en" type="button">EN</button>
+</div>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" data-i18n type="button">Меню</button>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="brand-bar"><span></span><span></span><span></span></div>
+<main id="main">
+<div class="container page-head">
+<h1 class="page-title" data-i18n>Портфолио</h1>
+<p class="lead" data-i18n>Проекты, которые можно открыть и посмотреть вживую. У каждого есть демо в отдельном окне.</p>
+</div>
+<div class="container page-body">
+<div class="project-stack">
+<article class="project" id="hcs">
+<header class="project__head">
+<h2 class="project__title pixel">HCS</h2>
+<p class="project__tag" data-i18n>демо-инструмент</p>
+</header>
+<div class="project__grid">
+<div class="project__info">
+<p class="project__text" data-i18n>Help Client Search. Задаёте параметры, запускаете поиск и получаете список контактов. Работа агента имитируется, все контакты в демо сгенерированы.</p>
+<h3 class="project__sub" data-i18n>Ключевые функции</h3>
+<ul class="arrow-list">
+<li data-i18n>Режим демо с имитацией агента</li>
+<li data-i18n>Настройка параметров поиска</li>
+<li data-i18n>Список найденных контактов</li>
+</ul>
+<div class="btn-row">
+<a class="btn" data-i18n href="demo/hcs/index.html" rel="noopener" target="_blank">Открыть демо в новом окне</a>
+</div>
+</div>
+<!-- Окно-терминал с демо. Страница демо загружается по кнопке (js/demo.js), чтобы не нагружать слабые устройства -->
+<div class="window demo" data-demo="" data-name="HCS" data-src="demo/hcs/index.html">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title">demo/hcs</span>
+</div>
+<div class="demo__screen">
+<img alt="Страница демо-инструмента HCS" class="demo__poster" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/hcs.webp" width="960"/>
+<div class="demo__start">
+<p class="demo__cmd">./run demo/hcs</p>
+<button class="btn btn--primary" data-demo-run="" data-i18n type="button">Запустить демо</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="project" id="travelloc">
+<header class="project__head">
+<h2 class="project__title pixel">TravelLOC</h2>
+<p class="project__tag" data-i18n>лендинг приложения</p>
+</header>
+<div class="project__grid">
+<div class="project__info">
+<p class="project__text" data-i18n>Игра-карта о вашем городе: находите места, фотографируете их, получайте достижения и вместе с фракцией захватывайте территорию.</p>
+<h3 class="project__sub" data-i18n>Ключевые функции</h3>
+<ul class="arrow-list">
+<li data-i18n>Карта мест рядом с вами</li>
+<li data-i18n>Фото только с камеры, координаты с GPS</li>
+<li data-i18n>Фракции, союзы и захват территории</li>
+<li data-i18n>Достижения и ежедневные задания</li>
+</ul>
+<div class="btn-row">
+<a class="btn" data-i18n href="demo/travelloc/index.html" rel="noopener" target="_blank">Открыть демо в новом окне</a>
+</div>
+</div>
+<!-- Окно-терминал с демо. Страница демо загружается по кнопке (js/demo.js), чтобы не нагружать слабые устройства -->
+<div class="window demo" data-demo="" data-name="TravelLOC" data-src="demo/travelloc/index.html">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title">demo/travelloc</span>
+<span aria-label="Версия демо" class="demo__tabs" data-i18n-attrs="aria-label" role="group"><button aria-pressed="true" data-demo-tab="demo/travelloc/index.html" data-i18n type="button">Версия 1</button><button aria-pressed="false" data-demo-tab="demo/travelloc-ru/index.html" data-i18n type="button">Версия RU</button></span>
+</div>
+<div class="demo__screen">
+<img alt="Главная страница лендинга TravelLOC" class="demo__poster" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/travelloc.webp" width="960"/>
+<div class="demo__start">
+<p class="demo__cmd">./run demo/travelloc</p>
+<button class="btn btn--primary" data-demo-run="" data-i18n type="button">Запустить демо</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="project" id="steady">
+<header class="project__head">
+<h2 class="project__title pixel">Steady</h2>
+<p class="project__tag" data-i18n>информационный сайт</p>
+</header>
+<div class="project__grid">
+<div class="project__info">
+<p class="project__text" data-i18n>О психическом здоровье мужчин в России: статистика обращений за помощью, что действительно помогает и идея приложения-дневника эмоций.</p>
+<h3 class="project__sub" data-i18n>Ключевые функции</h3>
+<ul class="arrow-list">
+<li data-i18n>Статистика обращений за психологической помощью</li>
+<li data-i18n>Разбор того, что помогает</li>
+<li data-i18n>Идея приложения-дневника эмоций</li>
+</ul>
+<div class="btn-row">
+<a class="btn" data-i18n href="demo/steady/index.html" rel="noopener" target="_blank">Открыть демо в новом окне</a>
+</div>
+</div>
+<!-- Окно-терминал с демо. Страница демо загружается по кнопке (js/demo.js), чтобы не нагружать слабые устройства -->
+<div class="window demo" data-demo="" data-name="Steady" data-src="demo/steady/index.html">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title">demo/steady</span>
+</div>
+<div class="demo__screen">
+<img alt="Главная страница сайта Steady" class="demo__poster" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/steady.webp" width="960"/>
+<div class="demo__start">
+<p class="demo__cmd">./run demo/steady</p>
+<button class="btn btn--primary" data-demo-run="" data-i18n type="button">Запустить демо</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="project" id="pet-app">
+<header class="project__head">
+<h2 class="project__title pixel">Pet-app</h2>
+<p class="project__tag" data-i18n>мобильное приложение</p>
+</header>
+<div class="project__grid">
+<div class="project__info">
+<p class="project__text" data-i18n>Календарь и дневник здоровья питомца: визиты к ветеринару и грумеру, прогулки, вес и настроение, документы. Работает без интернета.</p>
+<h3 class="project__sub" data-i18n>Ключевые функции</h3>
+<ul class="arrow-list">
+<li data-i18n>Календарь с цветными событиями</li>
+<li data-i18n>Дневник веса и настроения, выгрузка в PDF</li>
+<li data-i18n>Работает офлайн, React Native и Expo</li>
+</ul>
+<div class="btn-row">
+<a class="btn" data-i18n href="demo/pet-app/index.html" rel="noopener" target="_blank">Открыть демо в новом окне</a>
+</div>
+</div>
+<!-- Окно-терминал с демо. Страница демо загружается по кнопке (js/demo.js), чтобы не нагружать слабые устройства -->
+<div class="window demo" data-demo="" data-name="Pet-app" data-src="demo/pet-app/index.html">
+<div class="window__head">
+<span class="dot dot--red"></span><span class="dot dot--blue"></span><span class="dot dot--purple"></span>
+<span class="window__title">demo/pet-app</span>
+</div>
+<div class="demo__screen">
+<img alt="Страница описания приложения Pet-app" class="demo__poster" data-i18n-attrs="alt" decoding="async" height="600" loading="lazy" src="img/previews/pet-app.webp" width="960"/>
+<div class="demo__start">
+<p class="demo__cmd">./run demo/pet-app</p>
+<button class="btn btn--primary" data-demo-run="" data-i18n type="button">Запустить демо</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- ===== Подвал ===== -->
+<footer class="site-footer">
+<div class="container site-footer__inner">
+<a aria-label="P/A, на главную" class="logo" data-i18n-attrs="aria-label" href="index.html">
+<span class="logo__mark">P/A</span>
+<span class="logo__sub" data-i18n>ИТ-специалист</span>
+</a>
+<nav aria-label="Нижнее меню" class="footer-nav" data-i18n-attrs="aria-label">
+<a data-i18n href="catalog.html">Каталог</a>
+<a data-i18n href="about.html">Обо мне</a>
+<a data-i18n href="contacts.html">Контакты</a>
+<span class="copy" data-i18n>© 2026 Потап</span>
+</nav>
+</div>
+</footer>
+<!-- Скрипты (все с defer): настройки, перевод, меню, появление блоков -->
+<script defer="" src="js/config.js"></script>
+<script defer="" src="js/lang-en.js"></script>
+<script defer="" src="js/i18n.js"></script>
+<script defer="" src="js/nav.js"></script>
+<script defer="" src="js/reveal.js"></script>
+<script defer="" src="js/demo.js"></script>
+</body>
+</html>
